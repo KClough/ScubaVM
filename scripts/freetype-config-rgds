@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Minimal freetype-config wrapper for RG DS cross-compilation.
+AUDIO_SYSROOT="${AUDIO_SYSROOT:-/home/taha/İndirilenler/ScubaVM/deps/audio-sysroot}"
+for arg in "$@"; do
+  case "$arg" in
+    --version) echo "26.2.20" ;;
+    --cflags)  echo "-I$AUDIO_SYSROOT/include/freetype2" ;;
+    --libs)    echo "-L$AUDIO_SYSROOT/lib -lfreetype" ;;
+    --static)  ;;
+  esac
+done

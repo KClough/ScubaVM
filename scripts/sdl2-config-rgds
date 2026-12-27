@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Minimal sdl2-config wrapper for cross-compiling ScummVM against the RG DS sysroot.
+SYSROOT="${SYSROOT:-/home/taha/İndirilenler/ScubaSaturn/sysroot}"
+case "${1:-}" in
+  --version) echo "2.32.10" ;;
+  --cflags)  echo "-I$SYSROOT/usr/include/SDL2 -D_REENTRANT" ;;
+  --libs)    echo "-L$SYSROOT/usr/lib -lSDL2" ;;
+  --prefix)  echo "$SYSROOT/usr" ;;
+  *)         echo "Usage: $0 --version|--cflags|--libs|--prefix" >&2; exit 1 ;;
+esac
